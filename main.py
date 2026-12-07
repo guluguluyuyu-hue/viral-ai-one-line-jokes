@@ -16,6 +16,14 @@ JOKE = (
 
 
 def main() -> int:
+    # Gate self-check: the entry must be exactly one non-empty line of
+    # 1-280 characters before it is written out.
+    text = JOKE.strip()
+    if not text or "\n" in text or len(text) > 280:
+        raise ValueError(
+            f"entry failed gate: expected one line of 1-280 chars, got {len(text)}"
+        )
+    text.encode("utf-8")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
